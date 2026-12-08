@@ -30,6 +30,52 @@ a {
     transition: all 0.3s ease;
 }
 
+/* Keep anchored sections clear of the sticky nav */
+section[id] {
+    scroll-margin-top: 84px;
+}
+
+/* Visible keyboard focus */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Skip link for keyboard and screen-reader users */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 1100;
+    padding: 0.7rem 1.2rem;
+    border-radius: 0 0 10px 0;
+    background: #8b5cf6;
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
 /* ══════════════════════════════════════════
    Navigation
 ══════════════════════════════════════════ */
@@ -315,6 +361,32 @@ nav {
     border: 4px solid var(--bg-color);
 }
 
+/* Monogram — stands in until a real photo is added */
+.monogram {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 4px solid var(--bg-color);
+    background:
+        radial-gradient(circle at 32% 26%, rgba(139, 92, 246, 0.3), transparent 60%),
+        radial-gradient(circle at 70% 78%, rgba(56, 189, 248, 0.22), transparent 60%),
+        #0d0d12;
+    box-sizing: border-box;
+}
+
+.monogram span {
+    font-size: clamp(3.2rem, 9vw, 5.4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    background: linear-gradient(135deg, #a78bfa, #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
 @keyframes float {
     0%   { transform: translateY(0px); }
     50%  { transform: translateY(-15px); }
@@ -418,6 +490,43 @@ nav {
 
 .card-img--api {
     background: linear-gradient(135deg, rgba(52,211,153,0.18), rgba(56,189,248,0.10), rgba(255,255,255,0.02));
+}
+
+.card-img--ai {
+    background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(139,92,246,0.12), rgba(255,255,255,0.02));
+}
+
+.card-img--agent {
+    background: linear-gradient(135deg, rgba(167,139,250,0.2), rgba(236,72,153,0.10), rgba(255,255,255,0.02));
+}
+
+/* Repo link + private-repo note on project cards */
+.card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #c4b5fd;
+    border-bottom: 1px solid transparent;
+}
+
+.card-link:hover,
+.card-link:focus-visible {
+    color: #e9d5ff;
+    border-bottom-color: rgba(233, 213, 255, 0.5);
+}
+
+.card-link svg {
+    flex-shrink: 0;
+}
+
+.card-note {
+    margin: 1rem 0 0 0 !important;
+    font-size: 0.78rem !important;
+    color: rgba(161, 161, 170, 0.85) !important;
+    font-style: italic;
 }
 
 .card-content {
@@ -751,53 +860,84 @@ nav {
     color: #93c5fd;
 }
 
-/* Skills Grid with Bars */
-.skills-grid {
+/* Skills — grouped chips (no self-assessed percentages) */
+.skill-stack {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+    gap: 1.25rem;
 }
 
-.skill-group.card {
-    overflow: visible;
+.skill-col {
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 1.35rem;
+    background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.01));
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.skill-bars {
+.skill-col:hover {
+    border-color: rgba(139, 92, 246, 0.4);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.skill-col h3 {
     display: flex;
-    flex-direction: column;
-    gap: 0.9rem;
-    margin-top: 0.75rem;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 0.3rem 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e2e8f0;
 }
 
-.skill-bar-row {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
+.skill-col h3 svg {
+    color: #a78bfa;
+    flex-shrink: 0;
 }
 
-.skill-bar-row > span {
-    font-size: 0.8rem;
+.skill-note {
+    margin: 0 0 1rem 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
     color: var(--text-muted);
+}
+
+.skill-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.skill-chips span {
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
     letter-spacing: 0.02em;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    color: #e2e8f0;
 }
 
-.skill-bar {
-    height: 5px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.07);
-    overflow: hidden;
+/* Currently-learning row */
+.learning-row {
+    margin-top: 2.25rem;
+    text-align: center;
 }
 
-.skill-fill {
-    height: 100%;
-    width: 0;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #8b5cf6, #38bdf8);
-    transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+.learning-label {
+    margin: 0;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
 }
 
-.skill-fill.animate {
-    width: var(--pct);
+.learning-row .extra-skills {
+    margin-top: 0.85rem;
 }
 
 /* ══════════════════════════════════════════
